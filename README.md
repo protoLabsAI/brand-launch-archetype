@@ -52,7 +52,7 @@ These are written into the persona (protoAgent's `config/soul-presets/brand-laun
 
 | plugin | source | role |
 |---|---|---|
-| `campaign` | [campaign-plugin](https://github.com/protoLabsAI/campaign-plugin) (Campaign Studio) | Plans and production: 21 `campaign_*` tools, the `campaign_producer` background subagent, the skills `campaign-planning`, `shot-scripting`, `montage-editing` and `asset-review`, and the **Campaign Studio** gallery view with the operator-only Approve and Reject buttons |
+| `campaign` | [campaign-plugin](https://github.com/protoLabsAI/campaign-plugin) (Campaign Studio) | Plans and production: 31 `campaign_*` tools (including `campaign_pacing` and `campaign_score` for licensed music beds), the `campaign_producer` background subagent, the skills `campaign-planning`, `shot-scripting`, `montage-editing`, `asset-review`, `viral-clip-craft` and `produce-walkthrough-video`, and the **Campaign Studio** gallery view with the operator-only Approve and Reject buttons |
 | `social` | [social-plugin](https://github.com/protoLabsAI/social-plugin) (Social Studio) | Copy: the brand kit, researched and dated platform norms, the content queue, the linter, FTC disclosure checks, the export pack, a writer, editor and researcher crew, and the **Social Studio** board view |
 | `atlas` | [atlas-plugin](https://github.com/protoLabsAI/atlas-plugin) (Atlas) | Architecture walkthroughs: renders the target repo's [LikeC4](https://likec4.dev) model (`<repo>/architecture/`) as drill-down views with guided tours, the tools `atlas_validate`, `atlas_describe`, `atlas_show`, `atlas_clear` and `atlas_record_script`, the `atlas` authoring skill, and the **Atlas** view. Needs **Node.js ≥ 20** (see First run) |
 | `agent_browser` | builtin (protoAgent ≥ 0.165.0) | Explores the target app before scripting. Used to look only: it never signs in to third-party accounts or submits forms |
@@ -171,13 +171,16 @@ real architecture rather than a slide deck:
    the smallest text (Atlas's sizes are tuned for crisp 2K frames), the Atlas view on camera
    the whole time, and the final caption readable for at least 4 s before the end.
 
-The take is continuous footage, never jump-cut (speed ramps only). With Campaign Studio
-v0.4.0 (pinned here) the agent can also produce the finished video in one step,
+The take is continuous footage, never jump-cut (speed ramps only). Since Campaign Studio
+v0.4.0 the agent can also produce the finished video in one step,
 `campaign_produce_video`: 2K device-scale capture, the brand intro (boot-splash bumper → title
 card) and outro (final-caption beat → bumper → Star-on-GitHub card), the signature **Edge
 Sweep** and **Boot Seam** transitions, and automatic quality gates before delivery. The video
 arrives in chat as a file, and A2A or `/v1` callers get a link
 ([campaign-plugin#18](https://github.com/protoLabsAI/campaign-plugin/issues/18) tracks the rest).
+Since v0.11.0 (pinned here) every mp4 is a checked Rec.709 master, a cut that drags is held from
+review against its channel's length budget, and a licensed, credited music bed can go under any
+render or montage.
 
 The persona half of this flow ships in protoAgent's `brand-launch` soul preset. On a core
 whose preset predates it, the agent still has the Atlas tools and skill, but you'll need to
