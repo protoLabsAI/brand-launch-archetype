@@ -175,7 +175,7 @@ The take is continuous footage, never jump-cut (speed ramps only). Since Campaig
 v0.4.0 the agent can also produce the finished video in one step,
 `campaign_produce_video`: 2K device-scale capture, the brand intro (boot-splash bumper → title
 card) and outro (final-caption beat → bumper → Star-on-GitHub card), the signature **Edge
-Sweep** and **Boot Seam** transitions, and automatic quality gates before delivery. The video
+Sweep** transition, and automatic quality gates before delivery. The video
 arrives in chat as a file, and A2A or `/v1` callers get a link
 ([campaign-plugin#18](https://github.com/protoLabsAI/campaign-plugin/issues/18) tracks the rest).
 Since v0.11.0 (pinned here) every mp4 is a checked Rec.709 master, a cut that drags is held from
