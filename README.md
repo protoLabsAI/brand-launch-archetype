@@ -32,8 +32,8 @@ These are written into the persona (protoAgent's `config/soul-presets/brand-laun
 1. **Nothing leaves without a human.** No posting, scheduling, emailing, DMing, commenting or
    filing on your behalf. If you say "just send it", it hands you the exact text and where it goes.
 2. **You are the only approver.** The agent takes an asset as far as `ready_for_review`.
-   Approve and Reject are buttons in the gallery, and there is no agent tool for them. A
-   rejection note becomes the spec for its next take.
+   You approve it in the gallery, or pin notes to the moments that should change and send them
+   back; there is no agent tool for either. It answers each note in its next take.
 3. **It never invents a number.** Stars, users, installs and benchmarks come from your brand
    kit's proof points or from you. Without one it still drafts, and names the gap under the
    draft. A missing baseline becomes a decision for you, not a guess.
@@ -52,7 +52,7 @@ These are written into the persona (protoAgent's `config/soul-presets/brand-laun
 
 | plugin | source | role |
 |---|---|---|
-| `campaign` | [campaign-plugin](https://github.com/protoLabsAI/campaign-plugin) (Campaign Studio) | Plans and production: 31 `campaign_*` tools (including `campaign_pacing` and `campaign_score` for licensed music beds), the `campaign_producer` background subagent, the skills `campaign-planning`, `shot-scripting`, `montage-editing`, `asset-review`, `viral-clip-craft` and `produce-walkthrough-video`, and the **Campaign Studio** gallery view with the operator-only Approve and Reject buttons |
+| `campaign` | [campaign-plugin](https://github.com/protoLabsAI/campaign-plugin) (Campaign Studio) | Plans and production: 33 `campaign_*` tools (including `campaign_notes` for your notes on a clip, `campaign_pacing`, and `campaign_score` for licensed music beds), the `campaign_producer` background subagent, the skills `campaign-planning`, `shot-scripting`, `montage-editing`, `asset-review`, `viral-clip-craft` and `produce-walkthrough-video`, and the **Campaign Studio** gallery view where only you approve a clip, or pin notes to it and send it back |
 | `social` | [social-plugin](https://github.com/protoLabsAI/social-plugin) (Social Studio) | Copy: the brand kit, researched and dated platform norms, the content queue, the linter, FTC disclosure checks, the export pack, a writer, editor and researcher crew, and the **Social Studio** board view |
 | `atlas` | [atlas-plugin](https://github.com/protoLabsAI/atlas-plugin) (Atlas) | Architecture walkthroughs: renders the target repo's [LikeC4](https://likec4.dev) model (`<repo>/architecture/`) as drill-down views with guided tours, the tools `atlas_validate`, `atlas_describe`, `atlas_show`, `atlas_clear` and `atlas_record_script`, the `atlas` authoring skill, and the **Atlas** view. Needs **Node.js ≥ 20** (see First run) |
 | `agent_browser` | builtin (protoAgent ≥ 0.165.0) | Explores the target app before scripting. Used to look only: it never signs in to third-party accounts or submits forms |
@@ -178,9 +178,10 @@ card) and outro (final-caption beat → bumper → Star-on-GitHub card), the sig
 Sweep** transition, and automatic quality gates before delivery. The video
 arrives in chat as a file, and A2A or `/v1` callers get a link
 ([campaign-plugin#18](https://github.com/protoLabsAI/campaign-plugin/issues/18) tracks the rest).
-Since v0.11.0 (pinned here) every mp4 is a checked Rec.709 master, a cut that drags is held from
+Since v0.11.0 every mp4 is a checked Rec.709 master, a cut that drags is held from
 review against its channel's length budget, and a licensed, credited music bed can go under any
-render or montage.
+render or montage. Since v0.12.0 (pinned here) each asset has a must-have list that is checked before
+review, and the agent is shown your earlier notes that fit when it plans something new.
 
 The persona half of this flow ships in protoAgent's `brand-launch` soul preset. On a core
 whose preset predates it, the agent still has the Atlas tools and skill, but you'll need to
